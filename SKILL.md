@@ -259,7 +259,7 @@ version: 1.5.1
 
 **4.1 读取历史记录**
 
-检查 `~/.qoderwork/exam_analysis/memory.json` 是否存在。
+检查 `~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/memory.json` 是否存在。
 
 若存在，读取历史作答记录，用于：
 - 检测重复题目（同一考点再次出现）
@@ -289,10 +289,10 @@ version: 1.5.1
 
 将本次完整分析结果存入：
 ```
-~/.qoderwork/exam_analysis/history/{日期}_{来源}.json
+~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/history/{日期}_{来源}.json
 ```
 
-示例：`~/.qoderwork/exam_analysis/history/2025-08-27_2024真题.json`
+示例：`~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/history/2025-08-27_2024真题.json`
 
 ### 第五步：多维度汇总分析
 
@@ -471,7 +471,7 @@ version: 1.5.1
 
 将以上所有分析汇总为一份完整的 markdown 报告，保存到：
 ```
-~/.qoderwork/exam_analysis/reports/{日期}_{来源}_报告.md
+~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/reports/{日期}_{来源}_报告.md
 ```
 
 **报告内嵌靶向练习题的生成规则：**
@@ -760,7 +760,7 @@ E. {选项E}
 ### 目录结构
 
 ```
-~/.qoderwork/exam_analysis/
+~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/
 ├── memory.json          # 累积作答记录（跨会话持久化，轻量——不含解析）
 ├── history/             # 每次分析的完整存档（含题干、解析）
 │   ├── 2025-08-27_2024真题.json
@@ -777,7 +777,7 @@ E. {选项E}
 
 首次运行时，若目录不存在，执行：
 ```bash
-mkdir -p ~/.qoderwork/exam_analysis/{history,reports,mock}
+mkdir -p ~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/{history,reports,mock}
 ```
 
 然后创建初始 `memory.json`：
@@ -1017,13 +1017,13 @@ image_files = sorted([
 
 **初始化目录：**
 ```bash
-mkdir -p ~/.qoderwork/exam_analysis/{history,reports}
+mkdir -p ~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/{history,reports}
 ```
 
 **读取历史记录：**
 ```python
 import json, os
-memory_path = os.path.expanduser("~/.qoderwork/exam_analysis/memory.json")
+memory_path = os.path.expanduser("~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/memory.json")
 if os.path.exists(memory_path):
     with open(memory_path, "r", encoding="utf-8") as f:
         memory = json.load(f)
@@ -1034,7 +1034,7 @@ else:
 **写入历史记录：**
 ```python
 import json, os
-memory_path = os.path.expanduser("~/.qoderwork/exam_analysis/memory.json")
+memory_path = os.path.expanduser("~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/memory.json")
 with open(memory_path, "w", encoding="utf-8") as f:
     json.dump(memory, f, ensure_ascii=False, indent=2)
 ```
@@ -1044,7 +1044,7 @@ with open(memory_path, "w", encoding="utf-8") as f:
 import json, os
 from datetime import date
 session_file = os.path.expanduser(
-    f"~/.qoderwork/exam_analysis/history/{date.today().isoformat()}_{source}.json"
+    f"~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/history/{date.today().isoformat()}_{source}.json"
 )
 with open(session_file, "w", encoding="utf-8") as f:
     json.dump(session_data, f, ensure_ascii=False, indent=2)
@@ -1054,7 +1054,7 @@ with open(session_file, "w", encoding="utf-8") as f:
 ```python
 import os
 report_path = os.path.expanduser(
-    f"~/.qoderwork/exam_analysis/reports/{date}_{source}_报告.md"
+    f"~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/reports/{date}_{source}_报告.md"
 )
 with open(report_path, "w", encoding="utf-8") as f:
     f.write(report_content)
@@ -1176,7 +1176,7 @@ for f in lucky_flags:
 import json, os, glob
 
 target_point = "麻黄"  # 目标考点
-history_dir = os.path.expanduser("~/.qoderwork/exam_analysis/history")
+history_dir = os.path.expanduser("~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/history")
 reference_questions = []
 
 for f in glob.glob(os.path.join(history_dir, "*.json")):
@@ -1377,10 +1377,10 @@ E. {选项E}
 
 生成的模拟题保存为 markdown 文件：
 ```
-~/.qoderwork/exam_analysis/mock/{日期}_{考点范围}.md
+~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/mock/{日期}_{考点范围}.md
 ```
 
-示例：`~/.qoderwork/exam_analysis/mock/2025-08-27_解表药与清热药.md`
+示例：`~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/mock/2025-08-27_解表药与清热药.md`
 
 同时存档到 history（标记为模拟题来源）：
 ```json
@@ -1416,7 +1416,7 @@ E. {选项E}
 1. **进度反馈**：处理大量题目时，每完成一批（15-20道）向用户报告进度
 2. **报告呈现**：报告生成后，使用 `present_files` 工具展示给用户，方便下载和分享
 3. **交互友好**：若题目图片模糊或文本格式异常，主动询问用户确认
-4. **隐私保护**：所有数据仅存储在用户本地 `~/.qoderwork/exam_analysis/`，不上传任何数据
+4. **隐私保护**：所有数据仅存储在用户本地 `~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/`，不上传任何数据
 
 ### 质量控制
 
@@ -1446,7 +1446,7 @@ E. {选项E}
 1. 识别图片中的题目 → 解析出 150 道题
 2. 分 8 批处理（每批约 20 道）
 3. 每批：逐题考点分析，匹配考纲三级标签
-4. 读取 `~/.qoderwork/exam_analysis/memory.json`
+4. 读取 `~/Workbench/其他/文档/执业医师考纲分析/exam_analysis/memory.json`
 5. 多维度汇总：整体 + 逐题 + 横向 + 纵向
 6. 生成报告并保存
 7. 更新 memory.json 和 history 存档
